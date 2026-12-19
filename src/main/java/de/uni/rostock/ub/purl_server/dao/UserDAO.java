@@ -111,8 +111,8 @@ public class UserDAO {
      */
     public void createUser(User user) {
         jdbcTemplate.update(
-            "INSERT INTO user (login, password_sha, admin, fullname, affiliation, email, comment, created, lastmodified, status) VALUES (?,?,?,?,   ?,?,?,NOW(3), NOW(3),   ?)",
-            user.getLogin(), user.getPasswordSHA(), user.isAdmin(), user.getFullname(),
+            "INSERT INTO user (id, login, password_sha, password_reset_token, admin, fullname, affiliation, email, comment, created, lastmodified, status) VALUES (?, ?,?,NULL,  ?,?,?,?,?,NOW(3), NOW(3),   ?)",
+            user.getId(), user.getLogin(), user.getPasswordSHA(), user.isAdmin(), user.getFullname(),
             user.getAffiliation(), user.getEmail(),
             user.getComment(), Status.CREATED.name());
     }
